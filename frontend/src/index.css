@@ -1,0 +1,769 @@
+:root {
+  --primary: #4F46E5;
+  --primary-light: #818CF8;
+  --success: #10B981;
+  --danger: #EF4444;
+  --warning: #F59E0B;
+  --bg: #F3F4F6;
+  --card-bg: #FFFFFF;
+  --text: #1F2937;
+  --text-secondary: #6B7280;
+  --border: #E5E7EB;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* 导航栏 */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card-bg);
+  padding: 15px 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+}
+
+.navbar h1 {
+  font-size: 22px;
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* 卡片 */
+.card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin-bottom: 16px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.card-header h2 {
+  font-size: 18px;
+  color: var(--text);
+}
+
+/* 基金卡片 */
+.fund-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.fund-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.fund-card .fund-name {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.fund-card .fund-code {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.fund-card .fund-value {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.fund-card .fund-growth {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.fund-card .fund-time {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+/* 涨跌颜色 */
+.up { color: var(--danger); }
+.down { color: var(--success); }
+.flat { color: var(--text-secondary); }
+
+/* 基金网格 */
+.fund-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+/* 按钮 */
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-light);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-sm {
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+/* 表格 */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.table th {
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* 搜索框 */
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-box input:focus {
+  border-color: var(--primary);
+}
+
+/* 图表容器 */
+.chart-container {
+  width: 100%;
+  height: 300px;
+  margin-top: 16px;
+}
+
+/* 统计卡片 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.stat-card .stat-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.stat-card .stat-value {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* 模态框 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 24px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal h3 {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--primary);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+/* 加载状态 */
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-secondary);
+}
+
+/* 搜索结果 */
+.search-results {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.search-result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.search-result-item:hover {
+  background: var(--bg);
+}
+
+/* 空状态 */
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .app {
+    padding: 12px;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .fund-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fund-detail-modal {
+    max-width: 100% !important;
+    width: 100% !important;
+    max-height: 100vh !important;
+    border-radius: 0 !important;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* ========== 基金详情弹窗（仿养基宝） ========== */
+
+.fund-detail-modal {
+  max-width: 420px;
+  width: 95%;
+  max-height: 90vh;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  padding: 0;
+  background: #0d1117;
+  color: #e6edf3;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 头部 */
+.fd-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px 20px 0;
+  flex-shrink: 0;
+}
+
+.fd-title h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: #fff;
+}
+
+.fd-code {
+  font-size: 13px;
+  color: #8b949e;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  color: #8b949e;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.btn-close:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+/* 估值区域 */
+.fd-valuation {
+  padding: 16px 20px 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.fd-growth {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.fd-meta {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #8b949e;
+}
+
+/* Tab 栏 */
+.fd-tabs {
+  display: flex;
+  border-bottom: 1px solid #21262d;
+  padding: 0 20px;
+  background: #161b22;
+  flex-shrink: 0;
+}
+
+.fd-tab {
+  flex: 1;
+  padding: 14px 0;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #8b949e;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fd-tab.active {
+  color: #fff;
+  border-bottom-color: #4F46E5;
+}
+
+.fd-tab:hover:not(.active) {
+  color: #e6edf3;
+}
+
+/* Tab 面板 */
+.fd-panel {
+  padding: 16px 20px 8px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.fd-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e6edf3;
+}
+
+.fd-panel-section {
+  padding: 16px 0;
+}
+
+.fd-panel-subtitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e6edf3;
+  margin-bottom: 12px;
+  padding-left: 10px;
+  border-left: 3px solid #4F46E5;
+}
+
+/* 实时红点 */
+.fd-live-dot {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 11px;
+  color: #EF4444;
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* 时间范围按钮 */
+.fd-range-btns {
+  display: flex;
+  gap: 4px;
+}
+
+.fd-range-btn {
+  padding: 4px 10px;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  background: transparent;
+  color: #8b949e;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fd-range-btn.active {
+  background: #4F46E5;
+  border-color: #4F46E5;
+  color: #fff;
+}
+
+.fd-range-btn:hover:not(.active) {
+  border-color: #818CF8;
+  color: #e6edf3;
+}
+
+/* 走势图 */
+.fd-chart {
+  width: 100%;
+}
+
+/* 分时图空态 */
+.fd-chart-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: #8b949e;
+  font-size: 13px;
+}
+
+/* 持仓表格 */
+.fd-holdings-table {
+  display: flex;
+  flex-direction: column;
+}
+
+.fd-holdings-header {
+  display: flex;
+  padding: 8px 0;
+  font-size: 12px;
+  color: #8b949e;
+  border-bottom: 1px solid #21262d;
+}
+
+.fd-holdings-row {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #21262d;
+}
+
+.fd-holdings-row:last-child {
+  border-bottom: none;
+}
+
+.col-name {
+  flex: 2;
+}
+
+.col-change {
+  flex: 1;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.col-pct {
+  flex: 1;
+  text-align: right;
+  font-size: 14px;
+}
+
+.stock-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e6edf3;
+}
+
+.stock-code {
+  font-size: 12px;
+  color: #8b949e;
+  margin-top: 2px;
+}
+
+/* 行业分布 */
+.fd-sectors-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fd-sector-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sector-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.sector-name {
+  color: #e6edf3;
+  font-weight: 500;
+}
+
+.sector-pct {
+  color: #8b949e;
+}
+
+.sector-bar-bg {
+  height: 8px;
+  background: #21262d;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.sector-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #4F46E5, #818CF8);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+/* 净值列表 */
+.fd-nav-list {
+  margin-top: 16px;
+  border-top: 1px solid #21262d;
+  padding-top: 12px;
+}
+
+.fd-nav-header {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e6edf3;
+  margin-bottom: 10px;
+}
+
+.fd-nav-table {
+  font-size: 12px;
+}
+
+.fd-nav-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  padding: 8px 0;
+  border-bottom: 1px solid #21262d;
+  color: #8b949e;
+}
+
+.fd-nav-row.fd-nav-title {
+  font-weight: 600;
+  color: #e6edf3;
+  font-size: 11px;
+}
+
+.fd-nav-row span {
+  text-align: right;
+}
+
+.fd-nav-row span:first-child {
+  text-align: left;
+}
+
+.fd-nav-row span:nth-child(2) {
+  text-align: center;
+}
+
+.fd-nav-row .up {
+  color: #ef4444;
+}
+
+.fd-nav-row .down {
+  color: #22c55e;
+}
+
+.fd-nav-more {
+  text-align: center;
+  padding: 12px 0;
+}
+
+.fd-nav-more a {
+  color: #818CF8;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.fd-nav-more a:hover {
+  text-decoration: underline;
+}
+
+.btn-history-more {
+  background: none;
+  border: none;
+  color: #818CF8;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 8px 16px;
+}
+
+.btn-history-more:hover {
+  text-decoration: underline;
+}
+
+/* 底部按钮 */
+.fd-actions {
+  padding: 16px 20px;
+  border-top: 1px solid #21262d;
+  flex-shrink: 0;
+}
+
+.fd-actions .btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  border-radius: 10px;
+}
